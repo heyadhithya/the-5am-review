@@ -1,12 +1,14 @@
+[![The 5 AM Review — six prompts, six ways to check the answer](docs/cover.png)](https://heyadhithya.github.io/the-5am-review/)
+
 # The 5 AM Review
 
-**Six prompts you can check for yourself** · ChatGPT 101 by [Adithya S](https://adhithya.com), Chennai
+[**Open the interactive library →**](https://heyadhithya.github.io/the-5am-review/) · [PDF guide](The-5AM-Review.pdf) · [Python lab](#run-the-lab) · [Adapt a prompt](#bring-your-own-problem)
+
+Search by topic, copy a prompt into your preferred AI chat and test your answer before opening the explanation. The library runs in your browser, without accounts, API keys or tracking.
 
 At 4:56 AM I posted about building with GPT-6.3 Astra. A reader asked, “Who reviews what ships at 5 AM?”
 
 Here’s where I’d start. Pick a decision you can check independently. Write down what you expect. Then give the model a chance to surprise you.
-
-[Read the illustrated guide](The-5AM-Review.pdf) · [Copy the reusable template](#bring-your-own-problem) · [Run the Python lab](#run-the-lab)
 
 ## Try this in 60 seconds
 
@@ -74,6 +76,12 @@ Label anything you could not check. Stop before [boundary].
 **For founders:** replace a prediction with a small experiment. For example, “Students say they miss deadlines. Give me two competing explanations, one interview question that separates them, and one result that would make you drop the reminder feature.”
 
 **For students:** attempt the exercise first. Ask for one counterexample to your solution, then explain the fix in your own words.
+
+## Run the library locally
+
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost:8000](http://localhost:8000). You can also open `docs/index.html` directly.
+
+To edit a lesson, change its Markdown in `prompts/`. Keep both text blocks and the answer disclosure. Update the matching question in `tools/build.py` when the expected answer changes. Run `python3 tools/build.py` and commit the regenerated `docs/index.html`. Run `node --check docs/app.js` and `python3 lab/check.py` to verify the scripts.
 
 ## Share a case
 

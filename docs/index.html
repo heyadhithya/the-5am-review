@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 5 AM Review · Adithya S</title>
+<meta name="description" content="Six hands-on prompts for builders. Copy a prompt, predict the answer and test the result against real-world edge cases.">
+<meta property="og:image" content="https://heyadhithya.github.io/the-5am-review/cover.png">
+<link rel="icon" href="clock.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<nav><a href="https://adhithya.com">Adithya S</a><span><a href="https://github.com/heyadhithya/the-5am-review/raw/main/The-5AM-Review.pdf">PDF guide</a><a href="https://github.com/heyadhithya/the-5am-review">GitHub ↗</a></span></nav>
+<div class="hero">
+<div><small>CHENNAI &nbsp; / &nbsp; 04:56 IST</small><h1>The 5 AM Review</h1>
+<p>Six prompts you can test. Try one in your AI chat, predict the result, then check the answer.</p>
+<a class="start" href="#01-deadline">Try the first challenge ↓</a></div>
+<img src="clock.png" width="230" height="230" alt="A mechanical clock set to 4:56">
+</div>
+</header>
+<main>
+<div class="toolbar"><h2>Prompt library</h2><input type="search" aria-label="Search prompts" placeholder="Search prompts"></div>
+<div class="filters" aria-label="Topics" role="group"></div>
+<p id="empty" hidden>No matches. <button id="reset">Clear filters</button></p>
+<details class="lesson" id="01-deadline" data-category="Product design">
+<summary><span class="num">01</span><span><small>Product design</small>Whose today?</span></summary>
+<div class="body">
+<p>Hackfinch · Product design · Any chat. Decide whether a filter uses the local calendar or the next 24 hours.</p>
+<section><div class="row"><h3>Try the prompt</h3><button class="copy">Copy prompt</button></div>
+<pre>A hackathon closes at 8 PM in Los Angeles on 10 January 2027.
+In January, Chennai is 13 hours 30 minutes ahead of Los Angeles.
+Show “Closing today” only while registration is open and the
+deadline falls on the visitor’s local date. Hide it at the cutoff.
+
+Compare Los Angeles and Chennai at 8 AM, 7 PM and 8 PM LA time
+on 10 January. Return one row per instant with both local dates,
+times and show/hide decisions. Explain the first disagreement.</pre></section>
+<fieldset data-correct="1"><legend>At 8 AM in LA, who sees the label?</legend><button type="button" data-choice="0">Both cities</button><button type="button" data-choice="1">LA only</button><button type="button" data-choice="2">Chennai only</button><p role="status"></p></fieldset>
+<details class="key"><summary>Check the answer</summary><div class="scroll"><table><tr><th>LA time on 10 Jan</th><th>Chennai time</th><th>LA</th><th>Chennai</th></tr><tr><td>8 AM</td><td>10 Jan, 9:30 PM</td><td>Show</td><td>Hide</td></tr><tr><td>7 PM</td><td>11 Jan, 8:30 AM</td><td>Show</td><td>Show</td></tr><tr><td>8 PM</td><td>11 Jan, 9:30 AM</td><td>Hide</td><td>Hide</td></tr></table></div><p>The deadline falls on 11 January in Chennai. The local date changes before the deadline does.</p></details>
+<section><div class="row"><h3>Second round</h3><button class="copy">Copy follow-up</button></div>
+<pre>Change the label to “Closing within 24 hours”. Which cells change and why?</pre></section>
+<div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/01-deadline.md">View on GitHub</a><button class="share">Copy link</button></div>
+</div></details>
+<details class="lesson" id="02-fix" data-category="Engineering">
+<summary><span class="num">02</span><span><small>Engineering</small>Fix the filter</span></summary>
+<div class="body">
+<p>Hackfinch · Coding workspace. Copy <a href="https://github.com/heyadhithya/the-5am-review/blob/main/lab/starter.py">starter.py</a> into a clean workspace. For chat only, paste the file and request a proposed patch with unrun checks labeled.</p>
+<section><div class="row"><h3>Try the prompt</h3><button class="copy">Copy prompt</button></div>
+<pre>Fix closing_today in starter.py. Keep its function signature.
+The inputs are timezone-aware datetimes and an IANA zone name.
+Return a boolean. Reject timestamps missing a time zone.
+The listing is visible only before the cutoff and only on the
+visitor’s local date of closing. Use the Python standard library.
+
+The cutoff is 2027-01-10 20:00 America/Los_Angeles.
+At 08:00, 19:00 and 20:00 there, expect True/True/False in LA
+and False/True/False in Asia/Kolkata.
+Run fixed-clock tests before and after the edit if you can.
+Keep expectations fixed. Report the diff, actual test output
+and anything unverified. Stop before deployment.</pre></section>
+<fieldset data-correct="0"><legend>At the exact cutoff, where is the label visible?</legend><button type="button" data-choice="0">Neither city</button><button type="button" data-choice="1">Both cities</button><button type="button" data-choice="2">LA only</button><p role="status"></p></fieldset>
+<details class="key"><summary>Check the answer</summary><p>After reading the patch, put it in lab/starter.py in your working copy. From the repository root run <code>python3 lab/check.py --candidate</code>. The check covers ten date decisions. Separately check that removing timezone information raises ValueError. Compare with <a href="https://github.com/heyadhithya/the-5am-review/blob/main/lab/reference.py">reference.py</a>.</p><p>The original shortcut treats tomorrow as today and includes the closing instant. The supplied starter should miss three of ten decisions.</p></details>
+<section><div class="row"><h3>Second round</h3><button class="copy">Copy follow-up</button></div>
+<pre>Add a test for one minute before closing. Then test two UTC timestamps spanning midnight in UTC but still on the same local date in LA. Explain the expected results.</pre></section>
+<div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/02-fix.md">View on GitHub</a><button class="share">Copy link</button></div>
+</div></details>
+<details class="lesson" id="03-language" data-category="UX writing">
+<summary><span class="num">03</span><span><small>UX writing</small>Where is my complaint?</span></summary>
+<div class="body">
+<p>Grama Arivu · UX writing · Any chat. A resident has tapped Submit while the network is unreliable.</p>
+<section><div class="row"><h3>Try the prompt</h3><button class="copy">Copy prompt</button></div>
+<pre>Draft three short Tamil messages for a resident using a civic app.
+For each, give a plain English translation and the next action.
+A. The report is saved only on this phone. Retry when online.
+B. Upload is in progress. Receipt is unknown. Wait for confirmation.
+C. The office has confirmed receipt and issued [ID]. Keep the ID.
+Limit each Tamil message to 20 words. Do not promise resolution.
+Show the three messages in order. Preserve [ID] exactly in C.</pre></section>
+<fieldset data-correct="2"><legend>Which state confirms that the office received it?</legend><button type="button" data-choice="0">A and B</button><button type="button" data-choice="1">B and C</button><button type="button" data-choice="2">C only</button><p role="status"></p></fieldset>
+<details class="key"><summary>Check the answer</summary><p>Example drafts for a Tamil speaker to review:</p><div class="scroll"><table><tr><th>State</th><th>Tamil</th><th>Meaning</th></tr><tr><td>A</td><td>புகார் இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்பட்டுள்ளது. இணைய இணைப்பு கிடைத்ததும் மீண்டும் அனுப்பவும்.</td><td>Saved only on this phone. Send again when online.</td></tr><tr><td>B</td><td>புகார் அனுப்பப்படுகிறது. உறுதிப்படுத்தும் செய்தி வரும் வரை காத்திருக்கவும்.</td><td>Sending. Wait for confirmation.</td></tr><tr><td>C</td><td>அலுவலகம் புகாரைப் பெற்றுள்ளது. புகார் எண்ணைச் சேமிக்கவும். [ID]</td><td>The office received the report. Save the complaint number.</td></tr></table></div><p>Show A to a reader without explaining the scenario. Ask where the complaint is now. If they answer “at the office,” revise it.</p></details>
+<section><div class="row"><h3>Second round</h3><button class="copy">Copy follow-up</button></div>
+<pre>Give me two shorter versions of A. Keep the words that establish where the report is stored. Explain what meaning each version loses.</pre></section>
+<div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/03-language.md">View on GitHub</a><button class="share">Copy link</button></div>
+</div></details>
+<details class="lesson" id="04-retry" data-category="Engineering">
+<summary><span class="num">04</span><span><small>Engineering</small>One tap, two complaints?</span></summary>
+<div class="body">
+<p>Grama Arivu · Debugging · Any chat. Simulate a lost receipt with this fictional log.</p>
+<section><div class="row"><h3>Try the prompt</h3><button class="copy">Copy prompt</button></div>
+<pre>A server receives the following events in order.
+1. Request A, text “Streetlight out”. Saved as record 71.
+2. Connection drops before the phone receives the response.
+3. Phone retries request A. Server returns record 72.
+4. Resident deliberately files request B with the same text.
+   Server returns record 73.
+
+Describe the first observable problem. Show expected and actual
+record counts after each submission, assuming each new ID means
+a new record. Suggest a local test that protects both retries
+and legitimate new complaints. Separate evidence from hypotheses.</pre></section>
+<fieldset data-correct="1"><legend>How many records should exist after request B?</legend><button type="button" data-choice="0">One</button><button type="button" data-choice="1">Two</button><button type="button" data-choice="2">Three</button><p role="status"></p></fieldset>
+<details class="key"><summary>Check the answer</summary><p>Expected counts after the three submissions are 1, 1, 2. Actual counts are 1, 2, 3. The retry should return 71. B should have a separate ID. Checking text equality alone could discard B. The log cannot establish the internal cause.</p><p>In a local test, lose the first response after the save, repeat the same request ID, then create a fresh request ID with matching text. Inspect stored rows and returned IDs.</p></details>
+<section><div class="row"><h3>Second round</h3><button class="copy">Copy follow-up</button></div>
+<pre>What changes if two retries arrive at once? Specify a test with a simultaneous start and a database assertion. Mark the proposed test as unrun.</pre></section>
+<div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/04-retry.md">View on GitHub</a><button class="share">Copy link</button></div>
+</div></details>
+<details class="lesson" id="05-source" data-category="Research">
+<summary><span class="num">05</span><span><small>Research</small>Read the fine print</span></summary>
+<div class="body">
+<p>PennPathai · Source review · Any chat. The practice notice is fictional.</p>
+<section><div class="row"><h3>Try the prompt</h3><button class="copy">Copy prompt</button></div>
+<pre>Use only this fictional notice.
+“Applicants must bring proof of residence. Students may also
+bring a college ID.”
+
+A student has only a college ID. Can they use it for proof of
+residence? Make a three-row checklist for required, optional
+and unknown. Quote the supporting words where available.
+If the text is silent, write one question for the issuing office.
+Leave the final eligibility decision to the office.</pre></section>
+<fieldset data-correct="2"><legend>Is a college ID sufficient proof of residence?</legend><button type="button" data-choice="0">Yes</button><button type="button" data-choice="1">No</button><button type="button" data-choice="2">Unclear</button><p role="status"></p></fieldset>
+<details class="key"><summary>Check the answer</summary><p>Proof of residence is required (“must”). A college ID is optional (“may also”). Whether it counts as residence proof is unknown. A useful question is “Which documents do you accept as proof of residence, and does a college ID qualify?”</p></details>
+<section><div class="row"><h3>Second round</h3><button class="copy">Copy follow-up</button></div>
+<pre>The office adds “A college ID showing the current residential address is accepted.” Update only the affected conclusion. What fact about the student’s card is still missing?</pre></section>
+<div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/05-source.md">View on GitHub</a><button class="share">Copy link</button></div>
+</div></details>
+<details class="lesson" id="06-review" data-category="Evaluation">
+<summary><span class="num">06</span><span><small>Evaluation</small>Blind review</span></summary>
+<div class="body">
+<p>Model comparison · Any chat. Start with the two fictional responses below. To compare actual models, give both the same task, tools and time, then replace A and B with anonymized outputs and logs.</p>
+<section><div class="row"><h3>Try the prompt</h3><button class="copy">Copy prompt</button></div>
+<pre>A listing closes at 8 PM LA time on 10 January 2027. It should
+appear only before closing and on the local date of the deadline.
+
+A shows it when 0 &lt; hours remaining &lt;= 24. A reports passing
+checks one hour before closing and exactly at the cutoff.
+B compares the visitor’s local date with the local deadline date
+and checks that now is strictly before the deadline. B has no logs.
+
+Score each solution on local date, exact cutoff and execution
+evidence. For each row, label pass, fail or unknown and cite
+the basis. Distinguish reported tests from observed output.
+Recommend the next test. Allow a tie if evidence is incomplete.</pre></section>
+<fieldset data-correct="0"><legend>Who supplies independently checkable execution logs?</legend><button type="button" data-choice="0">Neither</button><button type="button" data-choice="1">A only</button><button type="button" data-choice="2">B only</button><p role="status"></p></fieldset>
+<details class="key"><summary>Check the answer</summary><p>A handles the cutoff but fails the Chennai example twelve hours before closing. B matches both written rules. Neither supplies independently inspectable test output. Prefer B for a local trial. Verify both implementations before shipping.</p><p>For a real comparison, record model version, settings, input, tools, date, cases passed, unchecked claims and review time. Swap answer order for a second judging pass. Ask a human to resolve disagreements. One exercise supports a decision about that task only.</p></details>
+<section><div class="row"><h3>Second round</h3><button class="copy">Copy follow-up</button></div>
+<pre>Now test the written rules at 9:30 PM in Chennai on 10 January. The deadline there is 9:30 AM the next day. Which solution mislabels the event? Explain without claiming code execution.</pre></section>
+<div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/06-review.md">View on GitHub</a><button class="share">Copy link</button></div>
+</div></details>
+<aside><h2>Run the code yourself</h2><p>See how a plausible deadline filter misses three cases. The Python lab includes the starter code, ten checks and a reference solution.</p><a href="https://github.com/heyadhithya/the-5am-review#run-the-lab">Open the Python lab ↗</a></aside>
+</main>
+<footer><a href="https://adhithya.com">adhithya.com</a><a href="https://github.com/heyadhithya/the-5am-review/issues/new">Suggest an exercise ↗</a></footer>
+<dialog><p>Copy the selected text manually.</p><textarea readonly aria-label="Text to copy"></textarea><form method="dialog"><button>Close</button></form></dialog>
+</body></html>

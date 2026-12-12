@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 5 AM Review · Adithya S</title>
+<meta name="description" content="Six hands-on prompts for builders. Copy a prompt, predict the answer and test the result against real-world edge cases.">
+<meta property="og:image" content="https://heyadhithya.github.io/the-5am-review/cover.png">
+<link rel="icon" href="clock.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<nav><a href="https://adhithya.com">Adithya S</a><span><a href="https://github.com/heyadhithya/the-5am-review/raw/main/The-5AM-Review.pdf">PDF guide</a><a href="https://github.com/heyadhithya/the-5am-review">GitHub ↗</a></span></nav>
+<div class="hero">
+<div><small>CHENNAI &nbsp; / &nbsp; 04:56 IST</small><h1>The 5 AM Review</h1>
+<p>Six prompts you can test. Try one in your AI chat, predict the result, then check the answer.</p>
+<a class="start" href="#01-deadline">Try the first challenge ↓</a></div>
+<img src="clock.png" width="230" height="230" alt="A mechanical clock set to 4:56">
+</div>
+</header>
+<main>
+<div class="toolbar"><h2>Prompt library</h2><input type="search" aria-label="Search prompts" placeholder="Search prompts"></div>
+<div class="filters" aria-label="Topics" role="group"></div>
+<p id="empty" hidden>No matches. <button id="reset">Clear filters</button></p>
+{{lessons}}
+<aside><h2>Run the code yourself</h2><p>See how a plausible deadline filter misses three cases. The Python lab includes the starter code, ten checks and a reference solution.</p><a href="https://github.com/heyadhithya/the-5am-review#run-the-lab">Open the Python lab ↗</a></aside>
+</main>
+<footer><a href="https://adhithya.com">adhithya.com</a><a href="https://github.com/heyadhithya/the-5am-review/issues/new">Suggest an exercise ↗</a></footer>
+<dialog><p>Copy the selected text manually.</p><textarea readonly aria-label="Text to copy"></textarea><form method="dialog"><button>Close</button></form></dialog>
+</body></html>
