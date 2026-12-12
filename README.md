@@ -1,10 +1,10 @@
-[![The 5 AM Review — six prompts, six ways to check the answer](docs/cover.png)](https://heyadhithya.github.io/the-5am-review/)
+[![The 5 AM Review — six prompts, six ways to check the answer](docs/cover.png)](https://the-5am-review.vercel.app/)
 
 # The 5 AM Review
 
-[**Open the interactive library →**](https://heyadhithya.github.io/the-5am-review/) · [PDF guide](The-5AM-Review.pdf) · [Python lab](#run-the-lab) · [Adapt a prompt](#bring-your-own-problem)
+[**Open the interactive library →**](https://the-5am-review.vercel.app/) · [PDF guide](The-5AM-Review.pdf) · [Python lab](#run-the-lab) · [Adapt a prompt](#bring-your-own-problem)
 
-Search by topic, copy a prompt into your preferred AI chat and test your answer before opening the explanation. The library runs in your browser, without accounts, API keys or tracking.
+Search by topic, copy a prompt into your preferred AI chat and test your answer before opening the explanation. The [prompt builder](https://the-5am-review.vercel.app/#builder) works locally in your browser. Only solved exercise IDs are saved in local storage. Use **Reset progress** to clear them. Prompt drafts disappear on reload. Copying a prompt puts it on your device clipboard.
 
 At 4:56 AM I posted about building with GPT-6.3 Astra. A reader asked, “Who reviews what ships at 5 AM?”
 
@@ -82,6 +82,10 @@ Label anything you could not check. Stop before [boundary].
 From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost:8000](http://localhost:8000). You can also open `docs/index.html` directly.
 
 To edit a lesson, change its Markdown in `prompts/`. Keep both text blocks and the answer disclosure. Update the matching question in `tools/build.py` when the expected answer changes. Run `python3 tools/build.py` and commit the regenerated `docs/index.html`. Run `node --check docs/app.js` and `python3 lab/check.py` to verify the scripts.
+
+## Deployment
+
+Vercel serves the static files in `docs/` from the main branch. The production header policy lives in `docs/vercel.json`. Run `python3 tools/check_site.py` to validate the deployment file list and security policy. GitHub Pages continues to serve the same exercises at the original link.
 
 ## Share a case
 
