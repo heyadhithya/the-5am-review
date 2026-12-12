@@ -70,3 +70,33 @@ textarea { display: block; width: min(65vw, 530px); height: 40vh; margin-bottom:
   .row { flex-wrap: wrap; }
   button { padding: 10px 12px; }
 }
+.skip { position: absolute; top: -100px; background: white; padding: 12px; }
+.skip:focus { top: 4px; z-index: 1; }
+.secondary { margin-left: 24px; font-size: 16px; text-decoration-color: var(--gold); }
+.hero h1 { font-family: Georgia, serif; letter-spacing: -.055em; font-weight: 500; }
+.hero img { width: min(29%, 286px); }
+.progress, .examples { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.progress { margin-bottom: 26px; color: var(--green); font: 600 14px monospace; }
+progress { accent-color: var(--green); height: 10px; flex: 1; min-width: 50px; }
+#clear { font-size: 13px; padding: 4px 8px; }
+.done { background: var(--green); color: white; border-radius: 50%; text-align: center; min-width: 23px; }
+#builder { margin-top: 32px; padding: 32px; scroll-margin: 12px; }
+#builder h2 { margin-top: 8px; }
+.builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 24px; }
+.fields label { font-size: 15px; font-weight: 650; display: block; }
+.fields textarea { font: 16px/1.45 system-ui, sans-serif; color: var(--ink); padding: 10px; border-radius: 6px; border: 1px solid #8b9e94; resize: vertical; width: 100%; height: auto; margin-top: 6px; }
+.preview { background: var(--ink); padding: 24px; color: #fff9ec; border-radius: 10px; min-width: 0; }
+.preview h3 { color: var(--gold); }
+.preview pre { max-height: 430px; overflow: auto; }
+#copy-draft { color: var(--ink); background: var(--gold); margin-top: 20px; border: none; }
+button:disabled { opacity: .65; cursor: default; }
+@media(max-width: 700px) {
+  .hero img { width: 56px; }
+  nav span { gap: 12px; }
+  nav span a:first-child { display: none; }
+  .builder-grid { grid-template-columns: minmax(0,1fr); }
+  #builder, .preview { padding: 16px; }
+  .secondary { display: inline-block; margin: 14px 0 0 14px; font-size: 14px; }
+  .hero .start { padding: 12px; font-size: 14px; }
+  .progress { gap: 6px; }
+}

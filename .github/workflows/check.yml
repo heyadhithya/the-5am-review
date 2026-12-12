@@ -12,4 +12,5 @@ jobs:
       - run: python3 tools/build.py
       - run: git diff --exit-code -- docs/index.html
       - run: node --check docs/app.js
+      - run: python3 tools/check_site.py
       - run: python3 lab/check.py

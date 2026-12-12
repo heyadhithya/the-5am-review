@@ -5,22 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 5 AM Review · Adithya S</title>
 <meta name="description" content="Six hands-on prompts for builders. Copy a prompt, predict the answer and test the result against real-world edge cases.">
-<meta property="og:image" content="https://heyadhithya.github.io/the-5am-review/cover.png">
+<meta property="og:image" content="cover.png">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="clock.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
+<a class="skip" href="#library">Skip to the library</a>
 <header>
-<nav><a href="https://adhithya.com">Adithya S</a><span><a href="https://github.com/heyadhithya/the-5am-review/raw/main/The-5AM-Review.pdf">PDF guide</a><a href="https://github.com/heyadhithya/the-5am-review">GitHub ↗</a></span></nav>
+<nav><a href="https://adhithya.com">Adithya S</a><span><a href="#builder">Prompt builder</a><a href="https://github.com/heyadhithya/the-5am-review/raw/main/The-5AM-Review.pdf">PDF guide</a><a href="https://github.com/heyadhithya/the-5am-review">GitHub ↗</a></span></nav>
 <div class="hero">
 <div><small>CHENNAI &nbsp; / &nbsp; 04:56 IST</small><h1>The 5 AM Review</h1>
-<p>Six prompts you can test. Try one in your AI chat, predict the result, then check the answer.</p>
-<a class="start" href="#01-deadline">Try the first challenge ↓</a></div>
+<p>How do you know when AI got it right? Try six problems from the apps I build, then put your own prompt to the test.</p>
+<a class="start" href="#01-deadline">Try the first challenge ↓</a><a class="secondary" href="#builder">Build a prompt</a></div>
 <img src="clock.png" width="230" height="230" alt="A mechanical clock set to 4:56">
 </div>
 </header>
-<main>
+<main id="library">
+<div class="progress"><label for="score">0 of 6 solved</label><progress id="score" max="6" value="0"></progress><button id="clear" hidden>Reset progress</button></div>
 <div class="toolbar"><h2>Prompt library</h2><input type="search" aria-label="Search prompts" placeholder="Search prompts"></div>
 <div class="filters" aria-label="Topics" role="group"></div>
 <p id="empty" hidden>No matches. <button id="reset">Clear filters</button></p>
@@ -149,8 +153,23 @@ Recommend the next test. Allow a tie if evidence is incomplete.</pre></section>
 <pre>Now test the written rules at 9:30 PM in Chennai on 10 January. The deadline there is 9:30 AM the next day. Which solution mislabels the event? Explain without claiming code execution.</pre></section>
 <div class="row"><a href="https://github.com/heyadhithya/the-5am-review/blob/main/prompts/06-review.md">View on GitHub</a><button class="share">Copy link</button></div>
 </div></details>
+<section id="builder" aria-labelledby="builder-title">
+<small>YOUR TURN</small>
+<h2 id="builder-title">Build a prompt</h2>
+<p>Start with an example or write your own. Your entries stay on this page and clear when you reload.</p>
+<div class="examples"><button id="sample">Load a Hackfinch example</button><button id="blank">Clear fields</button></div>
+<div class="builder-grid">
+<div class="fields">
+<label>Who needs help?<textarea rows="2" maxlength="500" placeholder="A student looking for hackathons"></textarea></label>
+<label>What should the AI do?<textarea rows="2" maxlength="1000" placeholder="Design a closing-today filter"></textarea></label>
+<label>Which tricky case should it handle?<textarea rows="3" maxlength="1200" placeholder="A deadline that crosses time zones"></textarea></label>
+<label>What should it check before finishing?<textarea rows="2" maxlength="800" placeholder="Compare local dates in both cities"></textarea></label>
+</div>
+<div class="preview"><h3>Your prompt</h3><pre id="draft"></pre><button class="copy" id="copy-draft" disabled>Copy my prompt</button></div>
+</div>
+</section>
 <aside><h2>Run the code yourself</h2><p>See how a plausible deadline filter misses three cases. The Python lab includes the starter code, ten checks and a reference solution.</p><a href="https://github.com/heyadhithya/the-5am-review#run-the-lab">Open the Python lab ↗</a></aside>
 </main>
 <footer><a href="https://adhithya.com">adhithya.com</a><a href="https://github.com/heyadhithya/the-5am-review/issues/new">Suggest an exercise ↗</a></footer>
-<dialog><p>Copy the selected text manually.</p><textarea readonly aria-label="Text to copy"></textarea><form method="dialog"><button>Close</button></form></dialog>
+<dialog><p>Copy the selected text manually.</p><textarea readonly aria-label="Text to copy"></textarea><button id="close">Close</button></dialog>
 </body></html>
